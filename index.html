@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurnBros — Fair Turns & Family Points</title>
+  <meta name="description" content="TurnBros helps families organize turns and household chores with a fun points and ranking system. Free for iOS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #FFF8F3;
+      --card: #FFFFFF;
+      --accent: #FF8C42;
+      --accent-dark: #E07030;
+      --blue: #4A90D9;
+      --green: #5CB85C;
+      --text: #2D2D2D;
+      --text-light: #6B6B6B;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,248,243,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 14px 24px;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .nav-logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      padding: 140px 24px 80px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-icon {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, var(--accent), #FFB347);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 48px;
+      box-shadow: 0 12px 40px rgba(255,140,66,0.3);
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--accent), #E05A00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+    .badge-link img {
+      height: 52px;
+      transition: transform 0.2s;
+    }
+    .badge-link img:hover { transform: scale(1.05); }
+
+    /* FEATURES */
+    .features {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+    .feature-card:nth-child(1) .feature-icon { background: #FFF0E0; }
+    .feature-card:nth-child(2) .feature-icon { background: #E0F0FF; }
+    .feature-card:nth-child(3) .feature-icon { background: #E8FFE8; }
+    .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { color: var(--text-light); font-size: 0.95rem; }
+
+    /* HOW IT WORKS */
+    .how-section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      text-align: center;
+    }
+    .how-section h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #FFB347);
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-text h4 { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+    .step-text p { color: var(--text-light); font-size: 0.93rem; }
+
+    /* LANGUAGES */
+    .lang-bar {
+      text-align: center;
+      padding: 32px 24px;
+      background: white;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .lang-bar p { color: var(--text-light); font-size: 0.95rem; }
+    .lang-flags { font-size: 1.5rem; letter-spacing: 8px; margin-top: 8px; }
+
+    /* FOOTER / SUPPORT */
+    footer {
+      text-align: center;
+      padding: 60px 24px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    footer h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 12px; }
+    footer p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 24px; }
+    .contact-btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .contact-btn:hover { background: var(--accent-dark); transform: scale(1.03); }
+    .copyright {
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: #BBB;
+    }
+
+    /* PRIVACY LINK */
+    .privacy-section {
+      text-align: center;
+      padding: 0 24px 20px;
+    }
+    .privacy-section a {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero { padding: 120px 20px 60px; }
+      .features { padding: 20px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">TurnBros</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-icon">🔄</div>
+    <h1>TurnBros</h1>
+    <p>The family app that ends sibling arguments. Track turns, earn points for chores, and climb the family ranking.</p>
+    <a href="https://apps.apple.com/app/turnbros" class="badge-link" aria-label="Download on the App Store">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+    </a>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <h3>Fair Turns</h3>
+      <p>Who sits in the front seat? Who picks the movie? Register the things your kids fight over and let TurnBros track whose turn it is automatically.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <h3>Points System</h3>
+      <p>Motivate your kids by assigning points for household chores: loading the dishwasher, making the bed, clearing the table, and more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <h3>Family Ranking</h3>
+      <p>A real-time ranking keeps everyone motivated. Points can also be deducted for behaviors that need improvement.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Create your family</h4>
+          <p>Set up your family group and add all members in seconds.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Add turns &amp; tasks</h4>
+          <p>Register the things that cause arguments and the chores you want to reward.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Track &amp; enjoy the peace</h4>
+          <p>TurnBros keeps score automatically. No more "it's my turn!" arguments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section class="lang-bar">
+    <p>Available in English, Spanish &amp; German</p>
+    <div class="lang-flags">🇺🇸 🇪🇸 🇩🇪</div>
+  </section>
+
+  <!-- FOOTER / SUPPORT -->
+  <footer id="support">
+    <h2>Need Help?</h2>
+    <p>TurnBros is completely free. If you have any questions, suggestions, or need support, feel free to reach out.</p>
+    <a href="mailto:miponte@gmail.com" class="contact-btn">Contact Support</a>
+    <div class="copyright">&copy; 2026 TurnBros. All rights reserved.</div>
+  </footer>
+
+  <!-- PRIVACY (placeholder) -->
+  <section class="privacy-section">
+    <a href="privacy.html">Privacy Policy</a>
+  </section>
+
+</body>
+</html>
